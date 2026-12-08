@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Tameer</string>
+    <string name="hello">Welcome to my app</string>
+    <string name="title_login">Welcome back</string>
+    <string name="title_register">Create account</string>
+    <string name="title_forgot">Forgot password</string>
+    <string name="title_reset">Reset password</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="hint_name">Full name</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm">Confirm password</string>
+    <string name="hint_new_password">New password</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_register">Register</string>
+    <string name="btn_send">Send recovery link</string>
+    <string name="btn_reset">Reset password</string>
+    <string name="btn_logout">Logout</string>
+    <string name="link_forgot">Forgot password?</string>
+    <string name="link_login">Already have an account? Login</string>
+    <string name="link_profile">Profile</string>
+    <string name="mod_materials">Material Estimator</string>
+    <string name="mod_prices">Price List</string>
+    <string name="mod_converter">Unit Converter</string>
+    <string name="mod_projects">Projects</string>
+    <string name="mod_tasks">Tasks and Progress</string>
+    <string name="mod_expenses">Labor and Expenses</string>
+</resources>
