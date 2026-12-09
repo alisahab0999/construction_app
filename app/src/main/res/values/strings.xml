@@ -25,4 +25,24 @@
     <string name="mod_projects">Projects</string>
     <string name="mod_tasks">Tasks and Progress</string>
     <string name="mod_expenses">Labor and Expenses</string>
+    <string name="menu_add">Add material</string>
+    <string name="dialog_add_title">Add material</string>
+    <string name="dialog_edit_title">Edit material</string>
+    <string name="hint_mat_name">Material name</string>
+    <string name="hint_mat_price">Price</string>
+    <string name="hint_mat_unit">Unit (bag, kg, cft)</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="menu_edit">Edit</string>
+    <string name="menu_delete">Delete</string>
+    <string name="delete_title">Delete this material?</string>
+    <string name="menu_details">View details</string>
+    <string name="menu_share">Share</string>
+    <string name="tab_materials">Materials</string>
+    <string name="tab_projects">Projects</string>
+    <string name="tab_expenses">Expenses</string>
+    <string name="drawer_open">Open drawer</string>
+    <string name="drawer_close">Close drawer</string>
+
+
 </resources>

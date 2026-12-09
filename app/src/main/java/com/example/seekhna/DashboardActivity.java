@@ -15,8 +15,13 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     public void openModule(View v) {
-        Toast.makeText(this, v.getTag() + " - coming in the next assignment",
-                Toast.LENGTH_SHORT).show();
+        String module = v.getTag().toString();
+        if (module.equals(getString(R.string.mod_prices))) {
+            startActivity(new Intent(this, HomeActivity.class));
+        } else {
+            Toast.makeText(this, module + " - coming in the next assignment",
+                    Toast.LENGTH_SHORT).show();
+        }
     }
 
     public void goProfile(View v) {

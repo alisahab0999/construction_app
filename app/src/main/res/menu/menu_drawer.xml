@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_dashboard" android:title="@string/title_dashboard" />
+    <item android:id="@+id/nav_materials" android:title="@string/tab_materials" />
+    <item android:id="@+id/nav_projects" android:title="@string/tab_projects" />
+    <item android:id="@+id/nav_expenses" android:title="@string/tab_expenses" />
+    <item android:id="@+id/nav_profile" android:title="@string/link_profile" />
+    <item android:id="@+id/nav_logout" android:title="@string/btn_logout" />
+</menu>

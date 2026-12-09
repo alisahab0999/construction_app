@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <EditText android:id="@+id/etDlgName" style="@style/AppInput"
+        android:hint="@string/hint_mat_name"
+        android:inputType="textCapWords" />
+
+    <EditText android:id="@+id/etDlgPrice" style="@style/AppInput"
+        android:hint="@string/hint_mat_price"
+        android:inputType="numberDecimal" />
+
+    <EditText android:id="@+id/etDlgUnit" style="@style/AppInput"
+        android:hint="@string/hint_mat_unit"
+        android:inputType="text" />
+</LinearLayout>
