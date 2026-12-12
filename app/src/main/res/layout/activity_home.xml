@@ -17,18 +17,19 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@color/primary"
+            android:background="@color/secondary"
             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-            app:titleTextColor="@color/on_primary" />
+            app:titleTextColor="@color/white" />
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/tabLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/primary"
-            app:tabTextColor="@color/on_primary"
-            app:tabSelectedTextColor="@color/on_primary"
-            app:tabIndicatorColor="@color/on_primary" />
+            android:background="@color/secondary"
+            app:tabMode="scrollable"
+            app:tabTextColor="@color/tab_unselected"
+            app:tabSelectedTextColor="@color/primary"
+            app:tabIndicatorColor="@color/primary" />
 
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/viewPager"

@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="primary">#FFB74D</color>
-    <color name="background">#121212</color>
-    <color name="text_primary">#FFFFFF</color>
-    <color name="card_bg">#1E1E1E</color>
-    <color name="hint">#B0B0B0</color>
-    <color name="on_primary">#000000</color>
+    <color name="primary_dark">#FFB74D</color>
+    <color name="primary_container">#3A2A14</color>
+    <color name="secondary">#1F2A33</color>
+    <color name="background">#0F1418</color>
+    <color name="card_bg">#1A2128</color>
+    <color name="text_primary">#EAF0F6</color>
+    <color name="hint">#9AA7B4</color>
+    <color name="on_primary">#1C1200</color>
+    <color name="divider">#26303A</color>
 </resources>

@@ -1,9 +1,12 @@
 package com.example.seekhna;
 
 import android.os.Bundle;
+import android.view.ContextMenu;
 import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Toast;
@@ -12,10 +15,8 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import java.util.ArrayList;
-import android.view.ContextMenu;
-import android.view.MenuItem;
-import android.widget.AdapterView;
-public class MaterialsFragment extends Fragment {
+
+public class MaterialsFragment extends Fragment implements Addable {
     ListView listView;
     DbHelper db;
     ArrayList<Material> materials;
@@ -46,6 +47,11 @@ public class MaterialsFragment extends Fragment {
         listView.setAdapter(adapter);
     }
 
+    @Override
+    public void onAddClicked() {
+        showMaterialDialog(null);
+    }
+
     // existing == null means "add new", otherwise "edit this one"
     void showMaterialDialog(Material existing) {
         View form = LayoutInflater.from(requireContext())
@@ -70,7 +76,7 @@ public class MaterialsFragment extends Fragment {
                     String unit = etUnit.getText().toString().trim();
 
                     if (name.isEmpty() || priceText.isEmpty() || unit.isEmpty()) {
-                        Toast.makeText(requireContext(), "Fill all fields",
+                        Toast.makeText(requireContext(), R.string.msg_fill_all,
                                 Toast.LENGTH_SHORT).show();
                         return;
                     }
@@ -83,13 +89,14 @@ public class MaterialsFragment extends Fragment {
                         }
                         loadData();
                     } catch (NumberFormatException e) {
-                        Toast.makeText(requireContext(), "Enter a valid price",
+                        Toast.makeText(requireContext(), R.string.msg_fill_all,
                                 Toast.LENGTH_SHORT).show();
                     }
                 })
                 .setNegativeButton(R.string.btn_cancel, null)
                 .show();
     }
+
     @Override
     public void onCreateContextMenu(@NonNull ContextMenu menu, @NonNull View v,
                                     @Nullable ContextMenu.ContextMenuInfo menuInfo) {
@@ -102,6 +109,7 @@ public class MaterialsFragment extends Fragment {
 
     @Override
     public boolean onContextItemSelected(@NonNull MenuItem item) {
+        if (!isResumed()) return false; // only the visible tab handles it
         AdapterView.AdapterContextMenuInfo info =
                 (AdapterView.AdapterContextMenuInfo) item.getMenuInfo();
         Material m = materials.get(info.position);
@@ -116,7 +124,6 @@ public class MaterialsFragment extends Fragment {
                     .setPositiveButton(R.string.menu_delete, (d, which) -> {
                         db.deleteMaterial(m.id);
                         loadData();
-                        Toast.makeText(requireContext(), "Deleted", Toast.LENGTH_SHORT).show();
                     })
                     .setNegativeButton(R.string.btn_cancel, null)
                     .show();

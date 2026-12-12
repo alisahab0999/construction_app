@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <EditText android:id="@+id/etExpTitle" style="@style/AppInput"
+        android:hint="@string/hint_expense_title"
+        android:inputType="textCapSentences" />
+
+    <EditText android:id="@+id/etExpAmount" style="@style/AppInput"
+        android:hint="@string/hint_amount"
+        android:inputType="numberDecimal" />
+</LinearLayout>

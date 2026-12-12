@@ -3,7 +3,7 @@
     <item android:id="@+id/nav_dashboard" android:title="@string/title_dashboard" />
     <item android:id="@+id/nav_materials" android:title="@string/tab_materials" />
     <item android:id="@+id/nav_projects" android:title="@string/tab_projects" />
+    <item android:id="@+id/nav_tasks" android:title="@string/tab_tasks" />
     <item android:id="@+id/nav_expenses" android:title="@string/tab_expenses" />
-    <item android:id="@+id/nav_profile" android:title="@string/link_profile" />
-    <item android:id="@+id/nav_logout" android:title="@string/btn_logout" />
+    <item android:id="@+id/nav_about" android:title="@string/menu_about" />
 </menu>

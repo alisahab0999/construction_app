@@ -25,12 +25,28 @@
     </style>
     <style name="AppCard">
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">130dp</item>
+        <item name="android:layout_height">140dp</item>
         <item name="android:layout_columnWeight">1</item>
         <item name="android:layout_margin">8dp</item>
         <item name="android:orientation">vertical</item>
         <item name="android:gravity">center</item>
         <item name="android:background">@drawable/card_bg</item>
+        <item name="android:elevation">3dp</item>
         <item name="android:clickable">true</item>
+    </style>
+    <style name="AppCardIcon">
+        <item name="android:layout_width">60dp</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:padding">15dp</item>
+        <item name="android:background">@drawable/bg_icon_circle</item>
+        <item name="android:tint">@color/primary_dark</item>
+    </style>
+    <style name="AppCardLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
     </style>
 </resources>

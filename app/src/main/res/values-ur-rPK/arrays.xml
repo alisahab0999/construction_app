@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="estimator_types">
+        <item>اینٹوں کی چنائی</item>
+        <item>کنکریٹ اور سریا</item>
+        <item>پلستر</item>
+    </string-array>
+    <string-array name="converter_categories">
+        <item>لمبائی</item>
+        <item>رقبہ</item>
+        <item>حجم</item>
+        <item>وزن</item>
+    </string-array>
+</resources>

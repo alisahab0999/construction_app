@@ -1,32 +1,46 @@
 package com.example.seekhna;
 
-import android.os.Bundle;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
-import android.widget.ListView;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
+import android.content.Intent;
+import androidx.appcompat.app.AlertDialog;
+import java.util.ArrayList;
 
-public class ProjectsFragment extends Fragment {
+public class ProjectsFragment extends BaseListFragment {
+    ArrayList<DbHelper.Estimate> items = new ArrayList<>();
 
-    @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
-                             @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_materials, container, false);
-        ListView list = view.findViewById(R.id.listMaterials);
-        String[] items = {
-                "Villa Construction - Phase 2",
-                "Boundary Wall - Site B",
-                "Plaza Foundation - Block A",
-                "Road Repair - Sector G-10"
-        };
-        list.setAdapter(new ArrayAdapter<>(requireContext(),
-                android.R.layout.simple_list_item_1, items));
-        return view;
+    protected void load() {
+        items = db.getEstimates();
+        for (DbHelper.Estimate e : items) {
+            ids.add(e.id);
+            rows.add(new String[]{e.project + " - " + e.type, e.date,
+                    "Rs " + ReportHelper.money(e.total)});
+        }
+    }
+
+    @Override
+    protected void onRowClick(int position) {
+        DbHelper.Estimate e = items.get(position);
+        new AlertDialog.Builder(requireContext())
+                .setTitle(e.project)
+                .setMessage(e.details)
+                .setPositiveButton(R.string.btn_share_pdf,
+                        (d, w) -> ReportHelper.sharePdf(requireActivity(), e.project, e.details))
+                .setNegativeButton(R.string.btn_cancel, null)
+                .show();
+    }
+
+    @Override
+    protected void deleteRow(int id) {
+        db.deleteEstimate(id);
+    }
+
+    @Override
+    protected int emptyTextRes() {
+        return R.string.empty_projects;
+    }
+
+    @Override
+    public void onAddClicked() {
+        startActivity(new Intent(requireContext(), EstimatorActivity.class));
     }
 }

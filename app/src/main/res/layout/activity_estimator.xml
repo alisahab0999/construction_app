@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:background="@color/background">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/secondary"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:titleTextColor="@color/white" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <EditText android:id="@+id/etProject" style="@style/AppInput"
+                android:hint="@string/hint_project"
+                android:inputType="textCapWords" />
+
+            <Spinner
+                android:id="@+id/spType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" />
+
+            <EditText android:id="@+id/etL" style="@style/AppInput"
+                android:inputType="numberDecimal" />
+
+            <EditText android:id="@+id/etH" style="@style/AppInput"
+                android:inputType="numberDecimal" />
+
+            <EditText android:id="@+id/etT" style="@style/AppInput"
+                android:inputType="numberDecimal" />
+
+            <Spinner
+                android:id="@+id/spMix"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" />
+
+            <EditText android:id="@+id/etSteel" style="@style/AppInput"
+                android:hint="@string/hint_steel"
+                android:text="1"
+                android:inputType="numberDecimal" />
+
+            <EditText android:id="@+id/etWaste" style="@style/AppInput"
+                android:hint="@string/hint_waste"
+                android:text="5"
+                android:inputType="numberDecimal" />
+
+            <Button style="@style/AppButton"
+                android:text="@string/btn_calculate"
+                android:onClick="calculate" />
+
+            <LinearLayout
+                android:id="@+id/cardResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:visibility="gone"
+                android:background="@drawable/card_bg">
+
+                <TextView
+                    android:id="@+id/tvResult"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textIsSelectable="true"
+                    android:textSize="15sp"
+                    android:lineSpacingExtra="2dp"
+                    android:textColor="@color/text_primary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button style="@style/AppButton"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:text="@string/btn_save_project"
+                        android:onClick="saveProject" />
+
+                    <Button style="@style/AppButton"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:text="@string/btn_share_pdf"
+                        android:onClick="sharePdf" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -3,96 +3,99 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:fitsSystemWindows="true"
     android:background="@color/background">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:gravity="center_vertical"
+        android:padding="24dp"
+        android:fitsSystemWindows="true"
+        android:background="@color/secondary">
 
-        <TextView
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@string/title_dashboard"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:textColor="@color/primary" />
+            android:orientation="vertical">
 
-        <TextView style="@style/AppLink"
-            android:text="@string/link_profile"
-            android:textSize="18sp"
-            android:onClick="goProfile" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textColor="@color/white"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/tagline"
+                android:textColor="@color/tab_unselected" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:background="@drawable/bg_pill"
+            android:text="@string/lang_switch"
+            android:textColor="@color/on_primary"
+            android:textStyle="bold"
+            android:onClick="toggleLanguage" />
     </LinearLayout>
 
-    <GridLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:columnCount="2"
-        android:rowCount="3">
+        android:layout_height="match_parent">
 
-        <LinearLayout style="@style/AppCard"
-            android:tag="@string/mod_materials"
-            android:onClick="openModule">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="🧱" android:textSize="36sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/mod_materials" android:textStyle="bold"
-                android:textColor="@color/text_primary" />
-        </LinearLayout>
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:columnCount="2"
+            android:rowCount="3">
 
-        <LinearLayout style="@style/AppCard"
-            android:tag="@string/mod_prices"
-            android:onClick="openModule">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="💰" android:textSize="36sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/mod_prices" android:textStyle="bold"
-                android:textColor="@color/text_primary" />
-        </LinearLayout>
+            <LinearLayout style="@style/AppCard"
+                android:tag="estimator" android:onClick="openModule">
+                <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_estimator" />
+                <TextView style="@style/AppCardLabel" android:text="@string/mod_materials" />
+            </LinearLayout>
 
-        <LinearLayout style="@style/AppCard"
-            android:tag="@string/mod_converter"
-            android:onClick="openModule">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="📐" android:textSize="36sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/mod_converter" android:textStyle="bold"
-                android:textColor="@color/text_primary" />
-        </LinearLayout>
+            <LinearLayout style="@style/AppCard"
+                android:tag="prices" android:onClick="openModule">
+                <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_prices" />
+                <TextView style="@style/AppCardLabel" android:text="@string/mod_prices" />
+            </LinearLayout>
 
-        <LinearLayout style="@style/AppCard"
-            android:tag="@string/mod_projects"
-            android:onClick="openModule">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="📁" android:textSize="36sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/mod_projects" android:textStyle="bold"
-                android:textColor="@color/text_primary" />
-        </LinearLayout>
+            <LinearLayout style="@style/AppCard"
+                android:tag="converter" android:onClick="openModule">
+                <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_converter" />
+                <TextView style="@style/AppCardLabel" android:text="@string/mod_converter" />
+            </LinearLayout>
 
-        <LinearLayout style="@style/AppCard"
-            android:tag="@string/mod_tasks"
-            android:onClick="openModule">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="✅" android:textSize="36sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/mod_tasks" android:textStyle="bold"
-                android:textColor="@color/text_primary" />
-        </LinearLayout>
+            <LinearLayout style="@style/AppCard"
+                android:tag="projects" android:onClick="openModule">
+                <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_projects" />
+                <TextView style="@style/AppCardLabel" android:text="@string/mod_projects" />
+            </LinearLayout>
 
-        <LinearLayout style="@style/AppCard"
-            android:tag="@string/mod_expenses"
-            android:onClick="openModule">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="👷" android:textSize="36sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/mod_expenses" android:textStyle="bold"
-                android:textColor="@color/text_primary" />
-        </LinearLayout>
-    </GridLayout>
+            <LinearLayout style="@style/AppCard"
+                android:tag="tasks" android:onClick="openModule">
+                <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_tasks" />
+                <TextView style="@style/AppCardLabel" android:text="@string/mod_tasks" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/AppCard"
+                android:tag="expenses" android:onClick="openModule">
+                <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_labor" />
+                <TextView style="@style/AppCardLabel" android:text="@string/mod_expenses" />
+            </LinearLayout>
+        </GridLayout>
+    </ScrollView>
 </LinearLayout>

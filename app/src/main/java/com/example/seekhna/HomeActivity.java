@@ -1,14 +1,12 @@
 package com.example.seekhna;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.View;
-import android.widget.TextView;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
@@ -23,17 +21,18 @@ import com.google.android.material.tabs.TabLayoutMediator;
 public class HomeActivity extends AppCompatActivity {
     DrawerLayout drawer;
     ViewPager2 viewPager;
-    MaterialsFragment materialsFragment;
+    Fragment[] fragments = new Fragment[4];
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
-        // Toolbar + navigation drawer
+        String[] titles = {getString(R.string.tab_materials), getString(R.string.tab_projects),
+                getString(R.string.tab_tasks), getString(R.string.tab_expenses)};
+
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        getSupportActionBar().setTitle(R.string.mod_prices);
 
         drawer = findViewById(R.id.drawerLayout);
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, drawer, toolbar,
@@ -41,41 +40,51 @@ public class HomeActivity extends AppCompatActivity {
         drawer.addDrawerListener(toggle);
         toggle.syncState();
 
-        // Tabs
         viewPager = findViewById(R.id.viewPager);
-        viewPager.setOffscreenPageLimit(2);
+        viewPager.setOffscreenPageLimit(3);
         viewPager.setAdapter(new FragmentStateAdapter(this) {
             @NonNull
             @Override
             public Fragment createFragment(int position) {
+                Fragment f;
                 switch (position) {
                     case 1:
-                        return new ProjectsFragment();
+                        f = new ProjectsFragment();
+                        break;
                     case 2:
-                        return new ExpensesFragment();
+                        f = new TasksFragment();
+                        break;
+                    case 3:
+                        f = new ExpensesFragment();
+                        break;
                     default:
-                        materialsFragment = new MaterialsFragment();
-                        return materialsFragment;
+                        f = new MaterialsFragment();
                 }
+                fragments[position] = f;
+                return f;
             }
 
             @Override
             public int getItemCount() {
-                return 3;
+                return 4;
             }
         });
+
         TabLayout tabs = findViewById(R.id.tabLayout);
-        String[] titles = {getString(R.string.tab_materials),
-                getString(R.string.tab_projects), getString(R.string.tab_expenses)};
         new TabLayoutMediator(tabs, viewPager,
                 (tab, position) -> tab.setText(titles[position])).attach();
 
-        // Drawer header + clicks
-        NavigationView nav = findViewById(R.id.navView);
-        View header = nav.getHeaderView(0);
-        ((TextView) header.findViewById(R.id.tvHeaderName)).setText(UserStore.name);
-        ((TextView) header.findViewById(R.id.tvHeaderEmail)).setText(UserStore.email);
+        int startTab = getIntent().getIntExtra("tab", 0);
+        viewPager.setCurrentItem(startTab, false);
+        getSupportActionBar().setTitle(titles[startTab]);
+        viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int position) {
+                getSupportActionBar().setTitle(titles[position]);
+            }
+        });
 
+        NavigationView nav = findViewById(R.id.navView);
         nav.setNavigationItemSelectedListener(item -> {
             int id = item.getItemId();
             drawer.closeDrawer(GravityCompat.START);
@@ -85,17 +94,16 @@ public class HomeActivity extends AppCompatActivity {
                 viewPager.setCurrentItem(0);
             } else if (id == R.id.nav_projects) {
                 viewPager.setCurrentItem(1);
-            } else if (id == R.id.nav_expenses) {
+            } else if (id == R.id.nav_tasks) {
                 viewPager.setCurrentItem(2);
-            } else if (id == R.id.nav_profile) {
-                startActivity(new Intent(this, ProfileActivity.class));
-            } else if (id == R.id.nav_logout) {
-                logout();
+            } else if (id == R.id.nav_expenses) {
+                viewPager.setCurrentItem(3);
+            } else if (id == R.id.nav_about) {
+                showAbout();
             }
             return true;
         });
 
-        // Back button closes the drawer first
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -109,10 +117,12 @@ public class HomeActivity extends AppCompatActivity {
         });
     }
 
-    void logout() {
-        Intent i = new Intent(this, LoginActivity.class);
-        i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(i);
+    void showAbout() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.about_title)
+                .setMessage(R.string.about_text)
+                .setPositiveButton("OK", null)
+                .show();
     }
 
     @Override
@@ -125,14 +135,11 @@ public class HomeActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
         if (id == R.id.action_add) {
-            viewPager.setCurrentItem(0);
-            if (materialsFragment != null) materialsFragment.showMaterialDialog(null);
+            Fragment f = fragments[viewPager.getCurrentItem()];
+            if (f instanceof Addable) ((Addable) f).onAddClicked();
             return true;
-        } else if (id == R.id.action_profile) {
-            startActivity(new Intent(this, ProfileActivity.class));
-            return true;
-        } else if (id == R.id.action_logout) {
-            logout();
+        } else if (id == R.id.action_about) {
+            showAbout();
             return true;
         }
         return super.onOptionsItemSelected(item);

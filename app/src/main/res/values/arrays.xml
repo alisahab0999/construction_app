@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="estimator_types">
+        <item>Brickwork</item>
+        <item>Concrete and Steel</item>
+        <item>Plaster</item>
+    </string-array>
+    <string-array name="converter_categories">
+        <item>Length</item>
+        <item>Area</item>
+        <item>Volume</item>
+        <item>Weight</item>
+    </string-array>
+</resources>
