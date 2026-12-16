@@ -47,6 +47,9 @@ public class TasksFragment extends BaseListFragment {
                 .setView(form)
                 .setPositiveButton(R.string.btn_save, (d, w) -> {
                     db.updateTaskProgress(t.id, sb.getProgress());
+                    if (sb.getProgress() == 100) {
+                        NotificationHelper.show(requireContext(), "Task completed", t.title);
+                    }
                     refresh();
                 })
                 .setNegativeButton(R.string.btn_cancel, null)

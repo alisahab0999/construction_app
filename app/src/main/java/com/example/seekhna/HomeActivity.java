@@ -17,7 +17,7 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
-
+import android.widget.Toast;
 public class HomeActivity extends AppCompatActivity {
     DrawerLayout drawer;
     ViewPager2 viewPager;
@@ -130,6 +130,26 @@ public class HomeActivity extends AppCompatActivity {
         getMenuInflater().inflate(R.menu.menu_home, menu);
         return true;
     }
+    void uploadPrices() {
+        DbHelper db = new DbHelper(this);
+        SupabaseSync.upload(this, db, (ok, msg) -> {
+            Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+            if (ok) NotificationHelper.show(this, "Cloud sync", msg);
+        });
+    }
+
+    void downloadPrices() {
+        DbHelper db = new DbHelper(this);
+        SupabaseSync.download(this, db, (ok, msg) -> {
+            Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+            if (ok) {
+                NotificationHelper.show(this, "Cloud sync", msg);
+                if (fragments[0] instanceof MaterialsFragment) {
+                    ((MaterialsFragment) fragments[0]).loadData();
+                }
+            }
+        });
+    }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
@@ -137,6 +157,12 @@ public class HomeActivity extends AppCompatActivity {
         if (id == R.id.action_add) {
             Fragment f = fragments[viewPager.getCurrentItem()];
             if (f instanceof Addable) ((Addable) f).onAddClicked();
+            return true;
+        } else if (id == R.id.action_upload) {
+            uploadPrices();
+            return true;
+        } else if (id == R.id.action_download) {
+            downloadPrices();
             return true;
         } else if (id == R.id.action_about) {
             showAbout();

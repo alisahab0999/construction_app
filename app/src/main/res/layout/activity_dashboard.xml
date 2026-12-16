@@ -54,48 +54,76 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <GridLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="8dp"
-            android:columnCount="2"
-            android:rowCount="3">
+            android:orientation="vertical">
 
-            <LinearLayout style="@style/AppCard"
-                android:tag="estimator" android:onClick="openModule">
-                <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_estimator" />
-                <TextView style="@style/AppCardLabel" android:text="@string/mod_materials" />
-            </LinearLayout>
+            <TextView
+                android:id="@+id/tvWeather"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:padding="16dp"
+                android:background="@drawable/card_bg"
+                android:textColor="@color/text_primary" />
 
-            <LinearLayout style="@style/AppCard"
-                android:tag="prices" android:onClick="openModule">
-                <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_prices" />
-                <TextView style="@style/AppCardLabel" android:text="@string/mod_prices" />
-            </LinearLayout>
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:columnCount="2"
+                android:rowCount="4">
 
-            <LinearLayout style="@style/AppCard"
-                android:tag="converter" android:onClick="openModule">
-                <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_converter" />
-                <TextView style="@style/AppCardLabel" android:text="@string/mod_converter" />
-            </LinearLayout>
+                <LinearLayout style="@style/AppCard"
+                    android:tag="estimator" android:onClick="openModule">
+                    <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_estimator" />
+                    <TextView style="@style/AppCardLabel" android:text="@string/mod_materials" />
+                </LinearLayout>
 
-            <LinearLayout style="@style/AppCard"
-                android:tag="projects" android:onClick="openModule">
-                <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_projects" />
-                <TextView style="@style/AppCardLabel" android:text="@string/mod_projects" />
-            </LinearLayout>
+                <LinearLayout style="@style/AppCard"
+                    android:tag="prices" android:onClick="openModule">
+                    <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_prices" />
+                    <TextView style="@style/AppCardLabel" android:text="@string/mod_prices" />
+                </LinearLayout>
 
-            <LinearLayout style="@style/AppCard"
-                android:tag="tasks" android:onClick="openModule">
-                <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_tasks" />
-                <TextView style="@style/AppCardLabel" android:text="@string/mod_tasks" />
-            </LinearLayout>
+                <LinearLayout style="@style/AppCard"
+                    android:tag="converter" android:onClick="openModule">
+                    <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_converter" />
+                    <TextView style="@style/AppCardLabel" android:text="@string/mod_converter" />
+                </LinearLayout>
 
-            <LinearLayout style="@style/AppCard"
-                android:tag="expenses" android:onClick="openModule">
-                <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_labor" />
-                <TextView style="@style/AppCardLabel" android:text="@string/mod_expenses" />
-            </LinearLayout>
-        </GridLayout>
+                <LinearLayout style="@style/AppCard"
+                    android:tag="projects" android:onClick="openModule">
+                    <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_projects" />
+                    <TextView style="@style/AppCardLabel" android:text="@string/mod_projects" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/AppCard"
+                    android:tag="tasks" android:onClick="openModule">
+                    <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_tasks" />
+                    <TextView style="@style/AppCardLabel" android:text="@string/mod_tasks" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/AppCard"
+                    android:tag="expenses" android:onClick="openModule">
+                    <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_labor" />
+                    <TextView style="@style/AppCardLabel" android:text="@string/mod_expenses" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/AppCard"
+                    android:tag="resources" android:onClick="openModule">
+                    <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_resources" />
+                    <TextView style="@style/AppCardLabel" android:text="@string/mod_resources" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/AppCard"
+                    android:tag="settings" android:onClick="openModule">
+                    <ImageView style="@style/AppCardIcon" android:src="@drawable/ic_settings" />
+                    <TextView style="@style/AppCardLabel" android:text="@string/mod_settings" />
+                </LinearLayout>
+            </GridLayout>
+        </LinearLayout>
     </ScrollView>
 </LinearLayout>

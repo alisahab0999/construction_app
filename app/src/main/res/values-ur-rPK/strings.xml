@@ -60,4 +60,23 @@
     <string name="empty_tasks">ابھی کوئی کام نہیں۔ مینو دبائیں اور نیا شامل کریں۔</string>
     <string name="empty_expenses">ابھی کوئی خرچ نہیں۔ مینو دبائیں اور نیا شامل کریں۔</string>
     <string name="total_spent">کل خرچ: روپے %1$s</string>
+    <string name="mod_resources">وسائل</string>
+    <string name="mod_settings">سیٹنگز</string>
+    <string name="title_settings">سیٹنگز</string>
+    <string name="label_default_waste">ڈیفالٹ ضیاع (%)</string>
+    <string name="label_default_mix">ڈیفالٹ کنکریٹ مکس</string>
+    <string name="label_city">موسم کا شہر</string>
+    <string name="label_notify">نوٹیفکیشن دکھائیں</string>
+    <string name="label_last_sync">آخری کلاؤڈ سنک: %1$s</string>
+    <string name="msg_settings_saved">سیٹنگز محفوظ ہو گئیں</string>
+    <string name="weather_loading">سائٹ کا موسم لوڈ ہو رہا ہے...</string>
+    <string name="weather_error">موسم دستیاب نہیں (انٹرنیٹ چیک کریں)</string>
+    <string name="menu_upload">قیمتیں کلاؤڈ پر اپ لوڈ کریں</string>
+    <string name="menu_download">قیمتیں کلاؤڈ سے ڈاؤن لوڈ کریں</string>
+    <string name="web_back">پیچھے</string>
+    <string name="web_forward">آگے</string>
+    <string name="web_reload">ری لوڈ</string>
+    <string name="web_home">ہوم</string>
+    <string name="hint_url">تلاش کریں یا ایڈریس لکھیں</string>
+    <string name="btn_go">جائیں</string>
 </resources>

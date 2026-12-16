@@ -219,4 +219,12 @@ public class DbHelper extends SQLiteOpenHelper {
         c.close();
         return total;
     }
+    public void upsertMaterialByName(String name, double price, String unit) {
+        ContentValues cv = new ContentValues();
+        cv.put("price", price);
+        cv.put("unit", unit);
+        int rows = getWritableDatabase().update("materials", cv,
+                "name = ? COLLATE NOCASE", new String[]{name});
+        if (rows == 0) addMaterial(name, price, unit);
+    }
 }

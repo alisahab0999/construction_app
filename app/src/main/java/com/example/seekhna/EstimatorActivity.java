@@ -56,7 +56,8 @@ public class EstimatorActivity extends AppCompatActivity {
                 android.R.layout.simple_spinner_item, MIX);
         mixAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spMix.setAdapter(mixAdapter);
-        spMix.setSelection(1); // 1:2:4
+        spMix.setSelection(Prefs.getMix(this));
+        etWaste.setText(Prefs.getWaste(this));
 
         spType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
