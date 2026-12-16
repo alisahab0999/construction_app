@@ -40,7 +40,7 @@ public class DashboardActivity extends AppCompatActivity {
         String module = v.getTag().toString();
         switch (module) {
             case "estimator":
-                startActivity(new Intent(this, EstimatorActivity.class));
+                startActivity(new Intent(this, EstimatorHubActivity.class));
                 break;
             case "converter":
                 startActivity(new Intent(this, UnitConverterActivity.class));

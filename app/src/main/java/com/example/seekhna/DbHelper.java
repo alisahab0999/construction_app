@@ -12,7 +12,7 @@ import java.util.Locale;
 
 public class DbHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "site.db";
-    private static final int DB_VERSION = 2;
+    private static final int DB_VERSION = 3;
 
     public static class Estimate {
         public int id;
@@ -30,6 +30,23 @@ public class DbHelper extends SQLiteOpenHelper {
         public int id;
         public String title, date;
         public double amount;
+    }
+    public static class Mix {
+        public int id;
+        public String name, kind;
+        public double cement, sand, crush, water;
+    }
+
+    public static class Project {
+        public int id;
+        public String name, type, date;
+        public double area;
+    }
+
+    public static class Element {
+        public int id, projectId, floor, mixId;
+        public String category, name;
+        public double qty, a, b, c, extra;
     }
 
     public DbHelper(Context context) {
@@ -55,6 +72,25 @@ public class DbHelper extends SQLiteOpenHelper {
                 + "title TEXT, progress INTEGER)");
         db.execSQL("CREATE TABLE IF NOT EXISTS expenses (id INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + "title TEXT, amount REAL, date TEXT)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS mixes (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "name TEXT, kind TEXT, cement REAL, sand REAL, crush REAL, water REAL)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS projects (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "name TEXT, type TEXT, area REAL, date TEXT)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS elements (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "project_id INTEGER, floor INTEGER, category TEXT, name TEXT, qty REAL, "
+                + "a REAL, b REAL, c REAL, extra REAL, mix_id INTEGER)");
+
+        Cursor c = db.rawQuery("SELECT COUNT(*) FROM mixes", null);
+        c.moveToFirst();
+        boolean empty = c.getInt(0) == 0;
+        c.close();
+        if (empty) {
+            insertMix(db, "Concrete 1:1.5:3", "concrete", 1, 1.5, 3, 0.45);
+            insertMix(db, "Concrete 1:2:4", "concrete", 1, 2, 4, 0.5);
+            insertMix(db, "Concrete 1:3:6", "concrete", 1, 3, 6, 0.6);
+            insertMix(db, "Mortar 1:4", "mortar", 1, 4, 0, 0.5);
+            insertMix(db, "Mortar 1:6", "mortar", 1, 6, 0, 0.55);
+        }
     }
 
     @Override
@@ -226,5 +262,176 @@ public class DbHelper extends SQLiteOpenHelper {
         int rows = getWritableDatabase().update("materials", cv,
                 "name = ? COLLATE NOCASE", new String[]{name});
         if (rows == 0) addMaterial(name, price, unit);
+    }
+    // ---------- Mixes ----------
+    private void insertMix(SQLiteDatabase db, String name, String kind,
+                           double cement, double sand, double crush, double water) {
+        ContentValues cv = new ContentValues();
+        cv.put("name", name);
+        cv.put("kind", kind);
+        cv.put("cement", cement);
+        cv.put("sand", sand);
+        cv.put("crush", crush);
+        cv.put("water", water);
+        db.insert("mixes", null, cv);
+    }
+
+    public void addMix(String name, String kind, double cement, double sand,
+                       double crush, double water) {
+        insertMix(getWritableDatabase(), name, kind, cement, sand, crush, water);
+    }
+
+    public void updateMix(int id, String name, String kind, double cement, double sand,
+                          double crush, double water) {
+        ContentValues cv = new ContentValues();
+        cv.put("name", name);
+        cv.put("kind", kind);
+        cv.put("cement", cement);
+        cv.put("sand", sand);
+        cv.put("crush", crush);
+        cv.put("water", water);
+        getWritableDatabase().update("mixes", cv, "id=?", new String[]{String.valueOf(id)});
+    }
+
+    public void deleteMix(int id) {
+        getWritableDatabase().delete("mixes", "id=?", new String[]{String.valueOf(id)});
+    }
+
+    private Mix readMix(Cursor c) {
+        Mix m = new Mix();
+        m.id = c.getInt(0);
+        m.name = c.getString(1);
+        m.kind = c.getString(2);
+        m.cement = c.getDouble(3);
+        m.sand = c.getDouble(4);
+        m.crush = c.getDouble(5);
+        m.water = c.getDouble(6);
+        return m;
+    }
+
+    public ArrayList<Mix> getMixes() {
+        ArrayList<Mix> list = new ArrayList<>();
+        Cursor c = getReadableDatabase().rawQuery(
+                "SELECT id, name, kind, cement, sand, crush, water FROM mixes ORDER BY id", null);
+        while (c.moveToNext()) list.add(readMix(c));
+        c.close();
+        return list;
+    }
+
+    public Mix getMix(int id) {
+        Cursor c = getReadableDatabase().rawQuery(
+                "SELECT id, name, kind, cement, sand, crush, water FROM mixes WHERE id=?",
+                new String[]{String.valueOf(id)});
+        Mix m = c.moveToFirst() ? readMix(c) : null;
+        c.close();
+        return m;
+    }
+
+    // ---------- Projects ----------
+    public int addProject(String name, String type, double area) {
+        ContentValues cv = new ContentValues();
+        cv.put("name", name);
+        cv.put("type", type);
+        cv.put("area", area);
+        cv.put("date", today());
+        return (int) getWritableDatabase().insert("projects", null, cv);
+    }
+
+    private Project readProject(Cursor c) {
+        Project p = new Project();
+        p.id = c.getInt(0);
+        p.name = c.getString(1);
+        p.type = c.getString(2);
+        p.area = c.getDouble(3);
+        p.date = c.getString(4);
+        return p;
+    }
+
+    public ArrayList<Project> getProjects() {
+        ArrayList<Project> list = new ArrayList<>();
+        Cursor c = getReadableDatabase().rawQuery(
+                "SELECT id, name, type, area, date FROM projects ORDER BY id DESC", null);
+        while (c.moveToNext()) list.add(readProject(c));
+        c.close();
+        return list;
+    }
+
+    public Project getProject(int id) {
+        Cursor c = getReadableDatabase().rawQuery(
+                "SELECT id, name, type, area, date FROM projects WHERE id=?",
+                new String[]{String.valueOf(id)});
+        Project p = c.moveToFirst() ? readProject(c) : null;
+        c.close();
+        return p;
+    }
+
+    public void deleteProject(int id) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.delete("elements", "project_id=?", new String[]{String.valueOf(id)});
+        db.delete("projects", "id=?", new String[]{String.valueOf(id)});
+    }
+
+    // ---------- Elements ----------
+    private ContentValues elementValues(Element e) {
+        ContentValues cv = new ContentValues();
+        cv.put("project_id", e.projectId);
+        cv.put("floor", e.floor);
+        cv.put("category", e.category);
+        cv.put("name", e.name);
+        cv.put("qty", e.qty);
+        cv.put("a", e.a);
+        cv.put("b", e.b);
+        cv.put("c", e.c);
+        cv.put("extra", e.extra);
+        cv.put("mix_id", e.mixId);
+        return cv;
+    }
+
+    public void addElement(Element e) {
+        getWritableDatabase().insert("elements", null, elementValues(e));
+    }
+
+    public void updateElement(Element e) {
+        getWritableDatabase().update("elements", elementValues(e), "id=?",
+                new String[]{String.valueOf(e.id)});
+    }
+
+    public void deleteElement(int id) {
+        getWritableDatabase().delete("elements", "id=?", new String[]{String.valueOf(id)});
+    }
+
+    public ArrayList<Element> getElements(int projectId) {
+        ArrayList<Element> list = new ArrayList<>();
+        Cursor c = getReadableDatabase().rawQuery(
+                "SELECT id, project_id, floor, category, name, qty, a, b, c, extra, mix_id "
+                        + "FROM elements WHERE project_id=? ORDER BY floor, id",
+                new String[]{String.valueOf(projectId)});
+        while (c.moveToNext()) {
+            Element e = new Element();
+            e.id = c.getInt(0);
+            e.projectId = c.getInt(1);
+            e.floor = c.getInt(2);
+            e.category = c.getString(3);
+            e.name = c.getString(4);
+            e.qty = c.getDouble(5);
+            e.a = c.getDouble(6);
+            e.b = c.getDouble(7);
+            e.c = c.getDouble(8);
+            e.extra = c.getDouble(9);
+            e.mixId = c.getInt(10);
+            list.add(e);
+        }
+        c.close();
+        return list;
+    }
+
+    public void copyFloor(int projectId, int fromFloor, int toFloor) {
+        for (Element e : getElements(projectId)) {
+            if (e.floor == fromFloor) {
+                e.id = 0;
+                e.floor = toFloor;
+                addElement(e);
+            }
+        }
     }
 }

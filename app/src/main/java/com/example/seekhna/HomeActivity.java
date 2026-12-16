@@ -2,6 +2,7 @@ package com.example.seekhna;
 
 import android.os.Bundle;
 import android.view.Menu;
+import android.content.Intent;
 import android.view.MenuItem;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
@@ -98,6 +99,8 @@ public class HomeActivity extends AppCompatActivity {
                 viewPager.setCurrentItem(2);
             } else if (id == R.id.nav_expenses) {
                 viewPager.setCurrentItem(3);
+            } else if (id == R.id.nav_mixes) {
+                openMixes();
             } else if (id == R.id.nav_about) {
                 showAbout();
             }
@@ -123,6 +126,12 @@ public class HomeActivity extends AppCompatActivity {
                 .setMessage(R.string.about_text)
                 .setPositiveButton("OK", null)
                 .show();
+    }
+
+    void openMixes() {
+        Intent i = new Intent(this, HostActivity.class);
+        i.putExtra("screen", "mixes");
+        startActivity(i);
     }
 
     @Override
@@ -163,6 +172,9 @@ public class HomeActivity extends AppCompatActivity {
             return true;
         } else if (id == R.id.action_download) {
             downloadPrices();
+            return true;
+        } else if (id == R.id.action_mixes) {
+            openMixes();
             return true;
         } else if (id == R.id.action_about) {
             showAbout();

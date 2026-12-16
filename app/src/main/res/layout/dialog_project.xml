@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <EditText android:id="@+id/etProjName" style="@style/AppInput"
+        android:hint="@string/hint_project"
+        android:inputType="textCapWords" />
+
+    <Spinner
+        android:id="@+id/spProjType"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" />
+
+    <EditText android:id="@+id/etProjArea" style="@style/AppInput"
+        android:hint="@string/hint_covered_area"
+        android:inputType="numberDecimal" />
+</LinearLayout>

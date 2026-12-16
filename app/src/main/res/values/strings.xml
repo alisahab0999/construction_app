@@ -97,6 +97,28 @@
     <string name="web_home">Home</string>
     <string name="hint_url">Search or enter address</string>
     <string name="btn_go">Go</string>
-
-
+    <string name="hub_quick">Quick estimate</string>
+    <string name="hub_quick_sub">One wall, slab, beam or plaster</string>
+    <string name="hub_project">Full project</string>
+    <string name="hub_project_sub">House, school, plaza, market: part by part</string>
+    <string name="title_mixes">Mixes</string>
+    <string name="menu_mixes">Mixes (concrete and mortar)</string>
+    <string name="menu_add_element">Add element</string>
+    <string name="menu_copy_floor">Copy a floor</string>
+    <string name="menu_boq">Bill of quantities</string>
+    <string name="hint_covered_area">Covered area (sq ft)</string>
+    <string name="hint_floor">Floor number</string>
+    <string name="hint_el_name">Name (e.g. C1, Roof slab)</string>
+    <string name="hint_mix_name">Mix name</string>
+    <string name="hint_cement">Cement parts</string>
+    <string name="hint_sand">Sand parts</string>
+    <string name="hint_crush">Crush parts (0 for mortar)</string>
+    <string name="hint_water">Water ratio (by cement weight, e.g. 0.5)</string>
+    <string name="hint_copy_from">Copy from floor</string>
+    <string name="hint_copy_to">Copy to floor</string>
+    <string name="msg_floor_copied">Floor copied</string>
+    <string name="mix_hint">Cost per cft uses Cement, Sand and Crush from your Price List.</string>
+    <string name="empty_full_projects">No projects yet. Tap the menu, then Add new.</string>
+    <string name="empty_elements">No elements yet. Tap the menu, then Add element.</string>
+    <string name="empty_mixes">No mixes yet.</string>
 </resources>

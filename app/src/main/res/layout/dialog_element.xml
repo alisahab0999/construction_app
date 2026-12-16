@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <Spinner
+            android:id="@+id/spCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <EditText android:id="@+id/etFloor" style="@style/AppInput"
+            android:hint="@string/hint_floor"
+            android:inputType="number" />
+
+        <EditText android:id="@+id/etName" style="@style/AppInput"
+            android:hint="@string/hint_el_name"
+            android:inputType="textCapSentences" />
+
+        <EditText android:id="@+id/etQty" style="@style/AppInput"
+            android:inputType="numberDecimal" />
+
+        <EditText android:id="@+id/etA" style="@style/AppInput"
+            android:inputType="numberDecimal" />
+
+        <EditText android:id="@+id/etB" style="@style/AppInput"
+            android:inputType="numberDecimal" />
+
+        <EditText android:id="@+id/etC" style="@style/AppInput"
+            android:inputType="numberDecimal" />
+
+        <EditText android:id="@+id/etExtra" style="@style/AppInput"
+            android:inputType="numberDecimal" />
+
+        <Spinner
+            android:id="@+id/spMix"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+    </LinearLayout>
+</ScrollView>
