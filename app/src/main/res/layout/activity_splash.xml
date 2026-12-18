@@ -8,12 +8,12 @@
 
     <ImageView
         android:id="@+id/ivLogo"
-        android:layout_width="104dp"
-        android:layout_height="104dp"
-        android:padding="26dp"
-        android:background="@drawable/bg_logo_circle"
-        android:src="@drawable/ic_labor"
-        android:tint="@color/white" />
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:background="@drawable/bg_splash_logo"
+        android:outlineProvider="background"
+        android:clipToOutline="true"
+        android:src="@drawable/ic_launcher_foreground" />
 
     <TextView
         android:id="@+id/tvName"
